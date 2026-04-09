@@ -1,0 +1,15 @@
+# Ignorer les dossiers de dépendances et de build partout
+node_modules/
+dist/
+build/
+
+# Ignorer tous les fichiers .env récursivement
+**/.env
+**/.env.*
+
+# Ignorer les dossiers de données Docker à la racine
+postgres_data/
+
+# Fichiers système
+.DS_Store
+Thumbs.db

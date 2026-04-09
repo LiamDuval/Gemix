@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  # La base de données PostgreSQL
+  db:
+    image: postgres:15
+    container_name: gemix_db_container
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_DATABASE}
+    ports:
+      - "${DB_PORT}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Interface visuelle pour voir ta BDD (accessible sur localhost:5050)
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: gemix_pgadmin
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@gemix.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:
