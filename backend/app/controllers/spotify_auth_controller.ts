@@ -53,12 +53,14 @@ export default class SpotifyAuthController {
       id: string
       display_name: string
       email: string
+      images?: { url: string }[]
     }
     const user = await User.updateOrCreate(
       { spotifyId: profile.id },
       {
         pseudo: profile.display_name,
         email: profile.email,
+        imageUrl: profile.images?.[0]?.url ?? null,
         accessToken: tokens.access_token,
         refreshToken: tokens.refresh_token,
       }

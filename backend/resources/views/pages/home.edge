@@ -1,5 +1,13 @@
-  @layout()                                   
-    <div class="hero">                    
-      <h1>Bonjour, {{ user.pseudo }}</h1>
-    </div>                                                                                                                                                                                                         
-  @end
+@layout()
+  <div class="hero">
+    @if(auth.user)
+      @if(auth.user.imageUrl)
+        <img src="{{ auth.user.imageUrl }}" alt="Avatar" width="80" height="80">
+      @end
+      <h1>Bonjour, {{ auth.user.pseudo }}</h1>
+    @else
+      <h1>Bienvenue sur Gemix</h1>
+      @!link({ route: 'spotify_auth.redirect', text: 'Se connecter avec Spotify' })
+    @end
+  </div>
+@end
