@@ -3,7 +3,10 @@
  * DO NOT EDIT manually
  */
 
+
 export const controllers = {
   NewAccount: () => import('#controllers/new_account_controller'),
   Session: () => import('#controllers/session_controller'),
+  SpotifyAuth: () => import('#controllers/spotify_auth_controller'),
+  Home: () => import('#controllers/home_controller'),
 }
