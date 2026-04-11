@@ -21,3 +21,4 @@ router
 
 router.get('auth/spotify', [controllers.SpotifyAuth, 'redirect'])
 router.get('auth/spotify/callback', [controllers.SpotifyAuth, 'callback'])
+router.get('me/top/artists', [controllers.Artists, 'fetchTop']).middleware(middleware.auth())

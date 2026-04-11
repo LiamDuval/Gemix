@@ -8,16 +8,19 @@ export type ScannedRoutes = {
     'session.destroy': { paramsTuple?: []; params?: {} }
     'spotify_auth.redirect': { paramsTuple?: []; params?: {} }
     'spotify_auth.callback': { paramsTuple?: []; params?: {} }
+    'artists.fetch_top': { paramsTuple?: []; params?: {} }
   }
   GET: {
     'home': { paramsTuple?: []; params?: {} }
     'spotify_auth.redirect': { paramsTuple?: []; params?: {} }
     'spotify_auth.callback': { paramsTuple?: []; params?: {} }
+    'artists.fetch_top': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
     'home': { paramsTuple?: []; params?: {} }
     'spotify_auth.redirect': { paramsTuple?: []; params?: {} }
     'spotify_auth.callback': { paramsTuple?: []; params?: {} }
+    'artists.fetch_top': { paramsTuple?: []; params?: {} }
   }
   POST: {
     'session.destroy': { paramsTuple?: []; params?: {} }
