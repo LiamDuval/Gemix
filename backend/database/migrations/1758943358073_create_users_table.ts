@@ -9,6 +9,7 @@ export default class extends BaseSchema {
       table.string('spotify_id', 255).unique().notNullable()
       table.string('pseudo', 100)
       table.string('email', 255)
+      table.string('image_url', 255)
       table.text('access_token')
       table.text('refresh_token')
       table.timestamp('created_at', { useTz: true })

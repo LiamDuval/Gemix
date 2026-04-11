@@ -13,8 +13,7 @@
             @!button({ text: 'Logout' })
           @end
         @else
-          @!link({ route: 'new_account.create', text: 'Signup' })
-          @!link({ route: 'session.create', text: 'Login' })
+          @!link({ route: 'spotify_auth.redirect', text: 'Se connecter avec Spotify' })
         @end
       </nav>
     </div>

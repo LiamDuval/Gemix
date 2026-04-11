@@ -32,7 +32,14 @@ export class PlaylistTrackSchema extends BaseModel {
 }
 
 export class PlaylistSchema extends BaseModel {
-  static $columns = ['createdAt', 'descriptionIa', 'idPlaylist', 'idUser', 'nomPlaylist', 'spotifyPlaylistId'] as const
+  static $columns = [
+    'createdAt',
+    'descriptionIa',
+    'idPlaylist',
+    'idUser',
+    'nomPlaylist',
+    'spotifyPlaylistId',
+  ] as const
   $columns = PlaylistSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
@@ -49,7 +56,14 @@ export class PlaylistSchema extends BaseModel {
 }
 
 export class TrackSchema extends BaseModel {
-  static $columns = ['albumName', 'createdAt', 'durationMs', 'idSpotifyTrack', 'previewUrl', 'titre'] as const
+  static $columns = [
+    'albumName',
+    'createdAt',
+    'durationMs',
+    'idSpotifyTrack',
+    'previewUrl',
+    'titre',
+  ] as const
   $columns = TrackSchema.$columns
   @column()
   declare albumName: string | null
@@ -77,7 +91,17 @@ export class UserFavArtistSchema extends BaseModel {
 }
 
 export class UserSchema extends BaseModel {
-  static $columns = ['accessToken', 'createdAt', 'email', 'idUser', 'pseudo', 'refreshToken', 'spotifyId', 'updatedAt'] as const
+  static $columns = [
+    'accessToken',
+    'createdAt',
+    'email',
+    'idUser',
+    'imageUrl',
+    'pseudo',
+    'refreshToken',
+    'spotifyId',
+    'updatedAt',
+  ] as const
   $columns = UserSchema.$columns
   @column()
   declare accessToken: string | null
@@ -87,6 +111,8 @@ export class UserSchema extends BaseModel {
   declare email: string | null
   @column({ isPrimary: true })
   declare idUser: string
+  @column()
+  declare imageUrl: string | null
   @column()
   declare pseudo: string | null
   @column()
